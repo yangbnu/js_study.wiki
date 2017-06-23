@@ -117,7 +117,7 @@ One other solution  _using anonymous closures _
 
 ```javascript
 
-        self.test05 = function (){
+        self.test04 = function (){
             console.log("Countdown:");
             for(var i=5; i>=0; i--) {     // i is now block-scoped
               (function(){
@@ -129,7 +129,7 @@ One other solution  _using anonymous closures _
 
             } // end for
         }
-        self.test05();
+        self.test04(); // Go 1 2 3 4 5
 
 ```
 
