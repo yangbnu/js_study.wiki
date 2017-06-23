@@ -87,13 +87,13 @@ Consider the following example:
                }, (i*500));
             } // end for
          }
-         self.test02(); // -1  -1  -1
+         self.test02(); // -1  -1  -1  -1  -1  -1 
 ```
 
+If you try this code out, you'll see that it doesn't work as expected.
 
 
-
-
+The reason for this is that the anonymous function() { console.log(i===0 ? "GO!" : i); } are closures; they consist of the function definition and the captured environment from the self.test02  function's scope. Six closures have been created by the loop, but each one shares the same single lexical environment, which has a variable with changing values (item.help). The value of item.help is determined when the onfocus callbacks are executed. Because the loop has already run its course by that time, the item variable object (shared by all six closures) has been left pointing to the last entry in the helpText list.
 
 
 
