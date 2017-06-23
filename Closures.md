@@ -12,8 +12,8 @@
      return displayName;
    }
 
-   var myFunc = makeFunc();
-   myFunc();
+    var myFunc = makeFunc();
+    myFunc();
 
  
 
