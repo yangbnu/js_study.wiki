@@ -1,0 +1,1 @@
+ref:https://developer.mozilla.org/en/docs/Web/JavaScript/Closures
