@@ -4,7 +4,7 @@
 * definition
 > A closure is the combination of a function and the lexical environment within which that function was declared.
 
-* interpretation
+* explanation 
  
 ```javascript
 function makeFunc() {
