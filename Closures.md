@@ -113,7 +113,7 @@ One solution  _use more closures_
         self.test03(); // Go 1 2 3 4 5
 ```
 
-One other solution  _using anonymous closures _
+One other solution  using anonymous closures
 
 ```javascript
 
