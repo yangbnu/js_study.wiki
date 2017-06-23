@@ -93,14 +93,44 @@ Consider the following example:
 If you try this code out, you'll see that it doesn't work as expected.
 
 
-The reason for this is that the anonymous function() { console.log(i===0 ? "GO!" : i); } are closures; they consist of the function definition and the captured environment from the self.test02  function's scope. Six closures have been created by the loop, but each one shares the same single lexical environment, which has a variable i. The value of i is determined when the anonymous function are executed. Because the loop has already run its course by that time, the i variable  (shared by all six closures) has been left pointing to the last entry.
+> The reason for this is that the anonymous function() { console.log(i===0 ? "GO!" : i); } are closures; they consist of the function definition and the captured environment from the self.test02  function's scope. Six closures have been created by the loop, but each one shares the same single lexical environment, which has a variable i. The value of i is determined when the anonymous function are executed. Because the loop has already run its course by that time, the i variable  (shared by all six closures) has been left pointing to the last.
 
 
+One solution  _use more closures_
 
+```javascript
+        self.test03 = function() {
+            var countFun = function(data) {
+                return function() {
+                    console.log(data === 0 ? "GO!" : data);
+                }
+            }
+            console.log("Countdown:");
+            for (var i = 5; i >= 0; i--) { // i is now block-scoped
+                setTimeout(countFun(i), (i * 500));
+            } // end for
+        }
+        self.test03(); // Go 1 2 3 4 5
+```
 
+One other solution  _using anonymous closures _
 
+```javascript
 
+        self.test05 = function (){
+            console.log("Countdown:");
+            for(var i=5; i>=0; i--) {     // i is now block-scoped
+              (function(){
+                var k = i;
+                setTimeout(function() {
+                   console.log(k===0 ? "GO!" : k);
+                }  , (i*500));
+              })()
 
+            } // end for
+        }
+        self.test05();
 
+```
 
 
