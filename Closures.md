@@ -74,6 +74,32 @@ The shared lexical environment is created in the body of an anonymous function, 
 Notice how each of the two counters, counter1 and counter2, maintains its independence from the other. Each closure references a different version of the privateCounter variable through its own closure. Each time one of the counters is called, its lexical environment changes by changing the value of this variable; however changes to the variable value in one closure do not affect the value in the other closure.
 
 
+* Creating closures in loops: A common mistake
+
+Consider the following example:
+
+```javascript
+         self.test02 = function (){
+            console.log("Countdown:");
+            for(var i=5; i>=0; i--) {     // i is now block-scoped
+               setTimeout(function() {
+                  console.log(i===0 ? "GO!" : i);
+               }, (i*500));
+            } // end for
+         }
+         self.test02(); // -1  -1  -1
+
+'''
+
+
+
+
+
+
+
+
+
+
 
 
 
