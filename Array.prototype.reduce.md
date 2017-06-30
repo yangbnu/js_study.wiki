@@ -31,7 +31,7 @@ var sum = [1, 2, 3].reduce(
 ```
 
 ```javascript
-            var words = ["reducing", "is", "simple"].reduce(function(a, b) {
+ var words = ["reducing", "is", "simple"].reduce(function(a, b) {
                           console.log(" a= "+a +", b=" + b);
                           return a +" ; "+ b;
                         }, 'init value ');
