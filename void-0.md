@@ -12,7 +12,7 @@ void "hello"
 void (new Date())
 //all will return undefined
 ```
-What's the point of that?
+## What's the point of that?
 
 It seems pretty useless, doesn't it? If it always returns undefined, what's wrong with just using undefined itself?
 
