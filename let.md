@@ -132,6 +132,14 @@ function go(n) {
 go({a: [1, 2, 3]});
 ```
 
+4. others
+
+```javascript
+ self.test02_02 = function(){
+         var fmyObject = {};
+         let obj = new fmyObject(); //Uncaught TypeError: fmyObject is not a constructor
+        }
+```
 
 
 
