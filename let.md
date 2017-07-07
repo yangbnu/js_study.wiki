@@ -17,20 +17,30 @@ Variables declared by let have as their scope the block in which they are define
 function varTest() {
   var x = 1;
   if (true) {
-    var x = 2;  // same variable!
+    var x = 2;  // same variable!  <--- @Line 1
     console.log(x);  // 2
   }
   console.log(x);  // 2
 }
 
+ @Line 1 : 
+Local scope: ---> x:2
+
+
+
 function letTest() {
   let x = 1;
   if (true) {
-    let x = 2;  // different variable
+    let x = 2;  // different variable <--- @Line 2
     console.log(x);  // 2
   }
   console.log(x);  // 1
 }
+
+@Line 2
+Block scope: ---> x:2
+Local scope: ---> x:1
+
 ```
 
 
