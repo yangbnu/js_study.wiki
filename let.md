@@ -74,3 +74,64 @@ output:
 
 
 ``` 
+
+# Temporal dead zone and errors with let
+
+1. Redeclaring the same variable within the same function or block scope raises a SyntaxError.
+
+```javascript
+        self.test02_02 = function(){
+            let mytest = 0;
+            let mytest = 1; //Uncaught SyntaxError: Identifier 'mytest' has already been declared
+        }
+```
+
+2. let bindings are not subject to Variable Hoisting
+
+```javascript
+function do_something() {
+  console.log(bar); // undefined
+  console.log(foo); // ReferenceError: foo is not defined
+  var bar = 1;
+  let foo = 2;
+}
+
+You may encounter errors in switch statements because there is only one underlying block.
+
+switch(x) {
+  case 0:
+    let foo;
+    break;
+    
+  case 1:
+    let foo; // SyntaxError for redeclaration.
+    break;
+}
+```
+
+
+3. dead zone
+```javascript
+function test(){
+   var foo = 33;
+   if (true) {
+      let foo = (foo + 55); // ReferenceError: foo is not defined
+   }
+}
+test();
+
+function go(n) {
+  // n here is defined!
+  console.log(n); // Object {a: [1,2,3]}
+
+  for (let n of n.a) { // ReferenceError: n is not defined
+    console.log(n);
+  }
+}
+
+go({a: [1, 2, 3]});
+```
+
+
+
+
