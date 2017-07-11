@@ -1,3 +1,4 @@
+ref javascript patterns
 ## 1.two special features of the functions
 
 * They are objects.
@@ -40,14 +41,57 @@ Think about the following common scenario: Your code has to perform some setup t
 
 }()); // "Today is Fri, 13"
 ```
+> 如果这段代码没有被包裹到立即执行函数中，那么变量days、today、msg都会是全局变量，
+> 而这些变量仅仅是由因为初始化而遗留下来的垃圾，没有任何用处。
 
+### 2.1 Parameters of an Immediate Function
 
+You can pass arguments to immediate functions
 
+```javascript
+(function (who, when) {
 
+    console.log("I met " + who + " on " + when);
 
+}("Joe Black", new Date()));
+```
+### 2.2 Returned Values from Immediate Functions
 
+immediate function can return values and these return values can be assigned to variables
 
+```javascript
+var result = (function () {
+return 2 + 2;
+}());
 
+ instead of a primitive value, an immediate function can return any type of value, including another function:
+var getResult = (function () {
+    var res = 2 + 2;
+    return function () {
+        return res;
+    };
+}());
+```
+
+设想一下这样的场景：你需要定义一个对象的属性，这个属性在对象的生命周期中都不会改变，但是在定义之前，你需要做一点额外的工作来得到正确的值。这种情况下你就可以使用立即执行的函数来包裹那些额外的工作，然后将它的返回值作为对象属性的值。
+
+Immediate functions can also be used when you define object properties. Imagine you need to define a property that will likely never change during the life of the object, but before you define it a bit of work needs to be performed to figure out the right value. You can use an immediate function to wrap that work and the returned value of the immediate function will become the value of the property. The following code shows an example:
+
+```javascript
+ var o = {
+    message: (function () {
+        var who = "me",
+            what = "call";
+        return what + " " + who;
+    }()),
+    getMsg: function () {
+        return this.message;
+    }
+};
+// usage
+o.getMsg(); // "call me"
+o.message;  // "call me"
+```
 
 
 
