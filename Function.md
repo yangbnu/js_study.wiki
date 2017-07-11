@@ -92,8 +92,27 @@ Immediate functions can also be used when you define object properties. Imagine 
 o.getMsg(); // "call me"
 o.message;  // "call me"
 ```
+### 2.3 Benefits and Usage
+
+helps wrap an amount of work you want to do without leaving any global variables behind 
+> All the variables you define will be local to the self-invoking functions and you don’t have to worry about polluting the global space with temporary variables.
+
+enables you to wrap individual features into self-contained modules.
+> Imagine your page is static and works fine without any JavaScript. Then, in the spirit of progressive enhancement, you add a piece of code that enhances the page somehow. You can wrap this code (you can also call it a “module” or a “feature”) into an immediate function and make sure the page works fine with and without it. Then you can add more enhancements, remove them, split-test them, allow the user to disable them, and so on.
+> You can use the following template to define a piece of functionality; let’s call it module1:
+
+```javascript
+ // module1 defined in module1.js
+(function () {
+
+  // all the module 1 code ...
+
+}());
+```
+Following the same template, you can code your other modules. Then when it’s time for releasing the code to the live site, you decide which features are ready for prime time and merge the corresponding files using your build script.
 
 
+## 3. 
 
 
 
