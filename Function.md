@@ -109,10 +109,40 @@ enables you to wrap individual features into self-contained modules.
 
 }());
 ```
-Following the same template, you can code your other modules. Then when it’s time for releasing the code to the live site, you decide which features are ready for prime time and merge the corresponding files using your build script.
 
 
-## 3. 
+## 3. Immediate Object Initialization (立即初始化的对象)
+Another way to protect from global scope pollution, similar to the immediate functions pattern previously described, is the following immediate object initialization pattern. This pattern uses an object with an init() method, which is executed immediately after the object is created. The init() function takes care of all initialization tasks.
+
+Here’s an example of the immediate object pattern:
+```javascript
+({
+    // here you can define setting values
+    // a.k.a. configuration constants
+    max_width: 600,
+    max_height: 400,
+
+    // you can also define utility methods
+    gimmeMax: function () {
+        return this.max_width + "x" + this.max_height;
+    },
+
+    // initialize
+    init: function () {
+        console.log(this.gimmeMax());
+        // more init tasks...
+    }
+}).init();
+```
+
+
+
+
+
+
+
+
+
 
 
 
