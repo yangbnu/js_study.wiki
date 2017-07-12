@@ -215,9 +215,46 @@ if (window.addEventListener) {
 > The best strategy is to sniff features separately and then use load-time branching to do the sniffing only once.
 > 最好的策略就是分别探测每个特性，然后使用条件初始化，使这种探测只做一次。
 
+## 5. A Memoization Pattern
 
+> Functions are objects, so they can have properties. In fact, they do have properties and methods out-of-the-box.
 
+> 函数也是对象，所以它们可以有属性。事实上，函数也确实本来就有一些属性。
 
+> You can add custom properties to your functions at any time. One use case for custom properties is to cache the results (the return value) of a function, so the next time the function is called, it doesn’t have to redo potentially heavy computations. Caching the results of a function is also known as memoization.
 
+> 任何时候都可以给函数添加自定义属性。添加自定义属性的一个有用场景是缓存函数的执行结果（返回值），这样下次同样的函数被调用的时候就不需要再做一次那些可能很复杂的计算。缓存一个函数的运行结果也就是为大家所熟知的Memoization。
 
+```javascript
+var myFunc = function () {
+var cachekey = JSON.stringify(myFunc.arguments),
+result;
+if (!myFunc.cache[cachekey]) {
+result = {};
+// ... expensive operation ...
+myFunc.cache[cachekey] = result;
+}
+return myFunc.cache[cachekey];
+};
+// cache storage
+myFunc.cache = {};
+```
+## 6. Configuration Objects
+reduce the parameters  of functions.
 
+```javascript
+
+// BEFORE ： the signature of this function is already getting a little longer.
+// be careful not to mix the order of the parameters
+addPerson("Bruce", "Wayne", new Date(), null, null, "batman");
+
+ Then the user of the function can do:
+
+// AFTER : Easier to read and maintain 
+ var conf = {
+    username: "batman",
+    first: "Bruce",
+    last: "Wayne"
+};
+addPerson(conf);
+```
