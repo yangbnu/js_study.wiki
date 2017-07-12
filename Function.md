@@ -154,3 +154,70 @@ You can also wrap the object and the init() invocation into grouping parentheses
 **NOTE**
 > This pattern is mainly suitable for one-off tasks, and there’s no access to the object after the init() has completed. If you want to keep a reference to the object after it is done, you can easily achieve this by adding return this; at the end of init().
 > 如果希望在这些工作完成后保持对对象的引用，只需要简单地在init()的末尾加上return this;即可。
+
+## 4. Init-Time Branching (条件初始化)
+> Init-time branching (also called load-time branching) is an optimization pattern. When you know that a certain condition will not change throughout the life of the program, it makes sense to test the condition only once. Browser sniffing (or feature detection) is a typical example.
+> 条件初始化（也叫条件加载）是一种优化模式。当你知道某种条件在整个程序生命周期中都不会变化的时候，那么对这个条件的探测只做一次就很有意义。浏览器检测（或者条件检测）是一个典型的例子。
+
+```javascript
+// BEFORE ： inefficient （这段代码的问题就是效率不高）
+var utils = {
+    addListener: function (el, type, fn) {
+        if (window.addEventListener) {
+            el.addEventListener(type, fn, false);
+        } else if (document.attachEvent) { // IE
+            el.attachEvent('on' + type, fn);
+        } else { // older browsers
+            el['on' + type] = fn;
+        }
+    },
+    removeListener: function (el, type, fn) {
+        // pretty much the same...
+    }
+};
+```
+> The problem with this code is that it’s a bit inefficient. Every time you call utils.addListener() or utils.removeListener(), the same checks get executed over and over again.
+
+```javascript
+// AFTER
+
+// the interface
+var utils = {
+    addListener: null,
+    removeListener: null
+};
+
+// the implementation
+if (window.addEventListener) {
+    utils.addListener = function (el, type, fn) {
+        el.addEventListener(type, fn, false);
+    };
+    utils.removeListener = function (el, type, fn) {
+        el.removeEventListener(type, fn, false);
+    };
+} else if (document.attachEvent) { // IE
+    utils.addListener = function (el, type, fn) {
+        el.attachEvent('on' + type, fn);
+    };
+    utils.removeListener = function (el, type, fn) {
+        el.detachEvent('on' + type, fn);
+    };
+} else { // older browsers
+    utils.addListener = function (el, type, fn) {
+        el['on' + type] = fn;
+    };
+    utils.removeListener = function (el, type, fn) {
+        el['on' + type] = null;
+    };
+}
+
+```
+> The best strategy is to sniff features separately and then use load-time branching to do the sniffing only once.
+> 最好的策略就是分别探测每个特性，然后使用条件初始化，使这种探测只做一次。
+
+
+
+
+
+
+
