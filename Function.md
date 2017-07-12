@@ -145,7 +145,7 @@ You can also wrap the object and the init() invocation into grouping parentheses
 ({...}.init());
 ```
 
-**benefits**
+**Benefits**
 
 > protect the global namespace while performing the one-off initialization tasks. It may look a little more involved in terms of syntax compared to just wrapping a bunch of code in an anonymous function, but if your initialization tasks are more complicated (as they often are) it adds structure to the whole initialization procedure. For example, private helper functions are clearly distinguishable because they are properties of the temporary object, whereas in an immediate function pattern, they are likely to be just functions scattered around.
 
