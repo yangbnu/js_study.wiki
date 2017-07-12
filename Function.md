@@ -95,9 +95,12 @@ o.message;  // "call me"
 ### 2.3 Benefits and Usage
 
 helps wrap an amount of work you want to do without leaving any global variables behind 
+> 立即执行的函数应用很广泛。它可以帮助我们做一些不想留下全局变量的工作。所有定义的变量都只是立即执行的函数的本地变量，你完全不用担心临时变量会污染全局对象。
 > All the variables you define will be local to the self-invoking functions and you don’t have to worry about polluting the global space with temporary variables.
 
+
 enables you to wrap individual features into self-contained modules.
+> 这种模式也可以让你包裹一些独立的特性到一个封闭的模块中
 > Imagine your page is static and works fine without any JavaScript. Then, in the spirit of progressive enhancement, you add a piece of code that enhances the page somehow. You can wrap this code (you can also call it a “module” or a “feature”) into an immediate function and make sure the page works fine with and without it. Then you can add more enhancements, remove them, split-test them, allow the user to disable them, and so on.
 > You can use the following template to define a piece of functionality; let’s call it module1:
 
