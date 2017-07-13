@@ -58,9 +58,21 @@ var cheese = new Food('feta', 5);
 var fun = new Toy('robot', 40);
 ```
 
+**the diff of apply & call**
 
+ When you have a function that takes only one parameter, you can save the work of creating arrays with just one element:
 
+```javascript
+var sayHi = function (who) {
+    return "Hello" + (who ? ", " + who : "") + "!";
+};
 
+var alien = {};
+
+sayHi.apply(alien, ["humans"]); // "Hello, humans!"
+sayHi.call(alien, "humans"); // "Hello, humans!"
+
+```
 
 
 
