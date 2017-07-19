@@ -43,6 +43,40 @@ logSuccess('this is success info'); //success :  this is success info
 
 *  ajax calls util
 
+```javascript
+const apiCall = function (url, method, body) {
+  let json = JSON.stringify(body);
+  const request = {
+    body: json,
+    credentials: 'same-origin',
+    headers: {
+      'Accept': 'application/json',
+      'Content-Type': 'application/json',
+    },
+    method,
+  };
+
+  var deferred = $.Deferred();
+  deferred.resolve("response words");
+
+  return deferred;
+}; // apiCall
+
+var moviesApi = curry(apiCall,'/movies'); 
+
+var createMovie = curry(moviesApi,'post'); 
+
+var resultCreateMovie = createMovie({ title: 'The Matrix' });
+ 
+ resultCreateMovie.then(function(responeseData){
+   console.log("response data = " + responeseData); //  response data = response words
+ });
+ 
+
+
+
+```
+
 
 
 
