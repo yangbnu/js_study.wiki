@@ -133,4 +133,33 @@ One other solution  using anonymous closures
 
 ```
 
+* The [[scope]] property
+
+When a given execution context encounters a function definition in the code, a new function object is created with an internal property named [[scope]] (as in lexical scope) which references the current VariableEnvironment. (ES 5 13.0-2)
+
+Every function gets a [[scope]] property, and when the function is invoked the value of the scope property is assigned to the outer lexical environment reference (or outerLex) property of its VariableEnvironment. (ES 5 10.4.3.5-7) In this way, each VariableEnvironment inherits from the VariableEnvironment of its lexical parent. This scope chaining runs the length of the lexical hierarchy starting from the global object.
+
+Let’s see how our pseudo-code looks now:
+
+ ```javascript
+//VariableEnvironment: {x: undefined, etc.};
+var x = "global";
+//VariableEnvironment: {x: "global", etc.};
+ 
+function outer() {
+    //VariableEnvironment: {y: undefined, outerLex: {x: "global", etc.}};
+    var y = "outer";    
+    //VariableEnvironment: {y: "outer", outerLex: {x: "global", etc.}};
+ 
+    function inner() {
+        //VariableEnvironment: {x: undefined, outerLex: {y: "outer", outerLex: {x:"global", etc.}};
+        var x = "inner";    
+        //VariableEnvironment: {x: "inner", outerLex: {y: "outer", outerLex: {x:"global", etc.}};
+    }
+}
+``` 
+> The [[scope]] property acts as a bridge between nested VariableEnvironments and enables the process by which outer variables are embedded by inner VariableEnvironments (and prioritized by lexical proximity). The [[scope]] property also enables closures, since without it the variables of an outer function would be dereferenced and garbage collected once the outer function returned.
+
+ref:
+https://javascriptweblog.wordpress.com/2010/10/25/understanding-javascript-closures/
 
