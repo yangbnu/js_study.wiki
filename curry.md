@@ -62,9 +62,11 @@ const apiCall = function (url, method, body) {
   return deferred;
 }; // apiCall
 
-var moviesApi = curry(apiCall,'/movies'); 
+const moviesApi = curry(apiCall,'/movies'); 
 
-var createMovie = curry(moviesApi,'post'); 
+const createMovie = curry(moviesApi,'post'); 
+
+const updateMovie = curry(moviesApi,'put'); 
 
 var resultCreateMovie = createMovie({ title: 'The Matrix' });
  
@@ -72,7 +74,7 @@ var resultCreateMovie = createMovie({ title: 'The Matrix' });
    console.log("response data = " + responeseData); //  response data = response words
  });
  
-
+updateMovie({ title: 'The Matrix', id: 1, rating: 5 });
 
 
 ```
