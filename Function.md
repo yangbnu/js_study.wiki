@@ -6,6 +6,11 @@ ref javascript patterns
 
 > functions provide scope. In JavaScript there’s no curly braces local scope; in other words, blocks don’t create scope. There’s only function scope. Any variable defined with var inside of a function is a local variable, invisible outside the function. Saying that curly braces {} don’t provide local scope means that if you define a variable with var inside of an if condition or inside of a for or a while loop, that doesn’t mean the variable is local to that if or for. It’s only local to the wrapping function, and if there’s no wrapping function, it becomes a global variable. Minimizing the number of globals is a good habit, so functions are indispensable when it comes to keeping the variable scope under control.
 
+ 
+1. 函数是一等对象，他们可以被作为值传递，也可以拥有属性和方法。
+2. 函数拥有本地作用域，而大括号不产生块级作用域。另外需要注意的是，变量的声明会被提前到本地作用域顶部。
+
+
 ***
 ## 2.Immediate Functions
 
