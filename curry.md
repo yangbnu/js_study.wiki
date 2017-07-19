@@ -78,6 +78,8 @@ updateMovie({ title: 'The Matrix', id: 1, rating: 5 });
 
 
 ```
+ref:
+https://templecoding.com/blog/2016/04/13/functional-javascript-introduction-and-currying/
 
 
 
