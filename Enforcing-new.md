@@ -1,4 +1,6 @@
-constructors are still just functions but invoked with new. If you forget new when you invoke a constructor that is not going to cause syntax or runtime errors but might lead to logical errors and unexpected behavior. That’s because when you forget new, this inside the constructor will point to the global object. (In browsers this will point to window.)
+constructors are still just functions but invoked with new. If you forget new when you invoke a constructor that is not going to cause syntax or runtime errors but might lead to logical errors and unexpected behavior.
+
+##  That’s because when you forget new, this inside the constructor will point to the global object. (In browsers this will point to window.)
 
 
 ```javascript
