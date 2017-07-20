@@ -3,6 +3,7 @@
 
 ref : http://jsfiddle.net/jsengel/8fzmqy4y/
 
+```javascript
 function PromiseCtrl($scope, $q, $timeout) {
     // Our promise function with its delay as argument
     var getPromise = function(delay) {
@@ -35,3 +36,4 @@ function PromiseCtrl($scope, $q, $timeout) {
         $scope.notify = value; // Notify callback called each second
     });
 }
+```
