@@ -7,14 +7,15 @@ Typical Modules will use return and return an Object to the Module, to which the
 var Module = (function () {
 
   var privateMethod = function () {};
+  var anotherMethod = function () {
+           // public
+         };
   
   return {
     publicMethodOne: function () {
        privateMethod() ;
     },
-    publicMethodTwo: function () {
-
-    },
+    publicMethodTwo: anotherMethod ,
     publicMethodThree: function () {
 
     }
