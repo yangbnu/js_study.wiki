@@ -1,4 +1,53 @@
+Typical Modules will use return and return an Object to the Module, to which the methods bound to the Object will be accessible from the Module’s namespace.
 
+## syntaxes
+
+* ### Anonymous Object Literal return
+```javascript
+var Module = (function () {
+
+  var privateMethod = function () {};
+  
+  return {
+    publicMethodOne: function () {
+       privateMethod() ;
+    },
+    publicMethodTwo: function () {
+
+    },
+    publicMethodThree: function () {
+
+    }
+  };
+
+})();
+
+```
+
+* ### Locally scoped Object Literal
+
+```javascript
+var Module = (function () {
+
+  // locally scoped Object
+  var myObject = {};
+
+  // declared with `var`, must be "private"
+  var privateMethod = function () {};
+
+  myObject.publiceMethod = function () {
+    // take it away Mr. Public Method
+  };
+  
+  return myObject;
+
+})();
+```
+
+
+
+e.g. 
+1
 ```javascript
 MYAPP.utilities.array = (function () {
 
