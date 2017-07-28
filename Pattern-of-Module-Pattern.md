@@ -101,6 +101,8 @@ var myModule = (function ( jQ, _ ) {
    
 // Pull in jQuery and Underscore
 }( jQuery, _ ));
+
+myModule.publicMethod();
 ```
 
 
