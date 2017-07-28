@@ -72,7 +72,7 @@ var ModuleTwo = (function (Module) {
     
 })(Module || {});
 ```
-
+Module gets passed into ModuleTwo, an extension method is added and then returned again. 
 
 
 
