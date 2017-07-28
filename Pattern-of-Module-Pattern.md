@@ -71,8 +71,20 @@ var ModuleTwo = (function (Module) {
     return Module;
     
 })(Module || {});
+
+
+// Object {someMethod: function, anotherMethod: function, extension: function}
+console.log(Module);
+
 ```
 Module gets passed into ModuleTwo, an extension method is added and then returned again. 
+
+
+
+
+
+
+
 
 
 
