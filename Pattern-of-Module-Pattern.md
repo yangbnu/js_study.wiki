@@ -59,6 +59,22 @@ But what if I want to add our Module extension, so it ends up with another publi
 ```javascript
 Object {someMethod: function, anotherMethod: function, extension: function}
 ```
+ Let’s create an aptly named ModuleTwo, and pass in our Module namespace, which gives us access to our Object to extend:
+
+```javascript
+var ModuleTwo = (function (Module) {
+    
+    Module.extension = function () {
+        // another method!
+    };
+    
+    return Module;
+    
+})(Module || {});
+```
+
+
+
 
 
 
