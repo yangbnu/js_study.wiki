@@ -46,10 +46,19 @@ var Module = (function () {
 ```
 
 * ### extension Module
-So far our Object for Module would look like:
+This part is about how to extend Module:
+Let’s imagine it’s part of our application, but by design we’ve decided to not include something into the core of our application, so we could include it as a standalone Module, creating an extension.
 
+Our Object for Module would look like:
 
+```javascript
+Object {someMethod: function, anotherMethod: function}
+```
+But what if I want to add our Module extension, so it ends up with another public method, maybe like this:
 
+```javascript
+Object {someMethod: function, anotherMethod: function, extension: function}
+```
 
 
 
