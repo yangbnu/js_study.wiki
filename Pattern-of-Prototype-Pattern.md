@@ -47,7 +47,8 @@ output
 ``` 
 
 
-
+# ref
+https://john-dugan.com/object-oriented-javascript-pattern-comparison/
 
 
 
