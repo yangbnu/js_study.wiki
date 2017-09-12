@@ -104,9 +104,16 @@ Object.keys = function( obj ) {
 * Example Usage:
 
 ```javascript
+     var typeCity = { type :"city" };
+     var city3 =  Object.create(typeCity,
+      { 
+         name :{ value : 'beijing',enumerable: true } 
+      } );  
 
-     var city3 =  Object.create(typeCity,{ name :{ value : 'beijing',enumerable: true } });  
-     var city4 =  Object.create(typeCity,{ name :{ value : 'wuhan' } });
+     var city4 =  Object.create(typeCity,
+      { 
+       name :{ value : 'wuhan' } 
+      });
 
      console.log( Object.keys(typeCity)); //["type"] 
      console.log( Object.keys(city3));    //[ ]
