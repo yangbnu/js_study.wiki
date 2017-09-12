@@ -10,7 +10,7 @@ Object.create creates an object that has a specified prototype and optionally co
 
 
 # Using 
-
+```javascript
 var Car = {
     init: function(make, model, year) {
         this.make   = make;
@@ -34,7 +34,7 @@ janeCar.init('Audi', 'A4', '2007');
 janeCar.sayCar();
 
 console.log(johnCar);
-
+```
 > //console.log(johnCar);  output
 > {
 > make: "Ford", model: "F150", year: "2011",
