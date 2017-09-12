@@ -35,12 +35,16 @@ janeCar.sayCar();
 
 console.log(johnCar);
 ```
-> //console.log(johnCar);  output
-> {
-> make: "Ford", model: "F150", year: "2011",
-> __proto__: {init:ƒ (make, model, year),sayCar:ƒ ()}
-> }
 
+//  output
+```javascript
+ //console.log(johnCar); 
+
+ {
+ make: "Ford", model: "F150", year: "2011",
+ __proto__: {init:ƒ (make, model, year),sayCar:ƒ ()}
+ }
+``` 
 
 
 
