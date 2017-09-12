@@ -36,7 +36,7 @@ janeCar.sayCar();
 console.log(johnCar);
 ```
 
-//  output
+output
 ```javascript
  //console.log(johnCar); 
 
