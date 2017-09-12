@@ -46,6 +46,31 @@ output
  }
 ``` 
 
+others usage
+
+```
+    var typeCity = { type :"city" };
+    var city3 =  Object.create(typeCity,{ name :{ value : 'beijing',enumerable: true } });
+    console.log( city3.__proto__ === typeCity ); // true
+
+    var city4 =  Object.create(typeCity,{ name :{ value : 'wuhan' } });
+     console.log( city3 );
+output:
+
+     /*
+      city3 :
+
+     {
+       name: "beijing"
+       __proto__ : { type : 'city'}
+      }
+
+     */
+
+```
+
+
+
 
 # ref
 https://john-dugan.com/object-oriented-javascript-pattern-comparison/
