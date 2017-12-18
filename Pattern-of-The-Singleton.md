@@ -1,5 +1,6 @@
 惰性单例模式 
 
+```JavaScript
 var mySingleton = (function () {
 
           // Instance stores a reference to the Singleton
@@ -55,3 +56,4 @@ var mySingleton = (function () {
         // use like this:
         var data1 = mySingleton.getInstance().getRandomNumber();
         var data2 = mySingleton.getInstance().getRandomNumber();
+```
