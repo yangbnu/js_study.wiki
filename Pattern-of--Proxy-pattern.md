@@ -2,7 +2,10 @@ The Proxy pattern provides a surrogate or placeholder object for another object 
 
 This pattern may look like overhead but it’s useful for performance purposes. The proxy serves as a guardian of the object (also called a “real subject”) and tries to have the real subject do as little work as possible.
 
+client  ---->    proxy   ----->  the real subject
 
+ref:
+1. book : JavaScript Patterns
 
 # Using 
 
