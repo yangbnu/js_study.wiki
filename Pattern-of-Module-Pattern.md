@@ -208,5 +208,7 @@ ref:
 
 > https://addyosmani.com/resources/essentialjsdesignpatterns/book/
 
+> Learning JavaScript Design Patterns
+
 
 
