@@ -1,0 +1,1 @@
+The façade pattern is a special case of the Adapter pattern that provides a simplified interface over a collection of classes.
