@@ -30,6 +30,7 @@ myFunc();
 
 `   A closure in JavaScript is like keeping a copy of all the local variables, just as they were when a function exited. This behavior allows any function to have access to the scope in which it was created, indefinitely.`
 
+Closures actually store references to their outer variables, rather than copying their values. 
 
 * Practical closures
 
