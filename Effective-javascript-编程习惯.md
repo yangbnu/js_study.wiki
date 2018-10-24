@@ -126,6 +126,63 @@ The one exception to JavaScript’s lack of block scoping is, appropriately enou
 ```
 
 
+* USE IMMEDIATELY INVOKED FUNCTION EXPRESSIONS TO CREATE LOCAL SCOPES
+
+在局部环境里定义局部变量
+
+
+```javascript
+function wrapElements(a) {
+    var result = [];  //-> 这里定义了var result = [], i, n; 并且在作用域 function wrapElements 给这三个变量分配空间
+    for (var i = 0, n = a.length; i < n; i++) {
+        result[i] = function() { 
+                                return a[i]; //-> 这里是使用引用变量 i, 这里只存储了i的地址不是值
+                                };
+    }
+    return result;
+}
+
+var wrapped = wrapElements([10, 20, 30, 40, 50]);
+var f = wrapped[0];
+f(); // undefined
+
+``` 
+
+The way to make sense of this example is to understand the distinction between binding and assignment. Entering a scope at runtime allocates a “slot” in memory for each variable binding in that scope. The wrapElements function binds three local variables: result, i, and n. So when it is called, wrapElements allocates slots for these three variables. On each iteration of the loop, the loop body allocates a closure for the nested function. The bug in the program comes from the fact that the programmer apparently expected the function to store the value of i at the time the nested function was created. But in fact, it contains a reference to i. Since the value of i changes after each function is created, the inner functions end up seeing the final value of i. This is the key point about closures:
+
+**Closures store their outer variables by reference, not by value.**
+
+So all the closures created by wrapElements refer to the single shared slot for i that was created before the loop. Since each iteration of the loop increments i until it runs off the end of the array, by the time we actually call one of the closures, it looks up index 5 of the array and returns undefined.
+
+The solution is to force the creation of a local scope by creating a nested function and calling it right away:
+
+```javascript
+
+function wrapElements(a) {
+    var result = [];
+    for (var i = 0, n = a.length; i < n; i++) {
+       (function() {
+           var j = i;
+           result[i] = function() { return a[j]; };// 局部定义变量 j
+       })();
+    }
+    return result;
+}
+
+或者
+
+function wrapElements(a) {
+    var result = [];
+    for (var i = 0, n = a.length; i < n; i++) {
+       (function(j) {
+           result[i] = function() { return a[j]; }; // 局部定义变量 j
+       })(i);
+    }
+    return result;
+}
+
+
+```
 
 
 
