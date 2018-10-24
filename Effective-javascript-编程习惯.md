@@ -40,6 +40,8 @@ None of the variable references are sensitive to the contents of the object w.
 
 * UNDERSTAND VARIABLE HOISTING
 理解变量定义上移
+
+**Variable declarations within a block are implicitly hoisted to the top of their enclosing function.**
  
 > JavaScript does not support block scoping: Variable definitions are not scoped to their nearest enclosing statement or block, but rather to their containing function.
 > （JavaScript 不是块作用域，而是函数function 作用域）
@@ -102,6 +104,28 @@ function f() {
 } 
 
 ```
+
+The one exception to JavaScript’s lack of block scoping is, appropriately enough, exceptions. That is, try...catch binds a caught exception to a variable that is scoped just to the catch block:
+有一种情况例外：那就是 try catch . catch 里面的变量只在catch block里，不是 function 里，例如：
+
+```javascript
+        function test() {
+            var x = "var", result = [];  // x = "var" , 在Local 作用域里
+            result.push(x);
+            try {
+                throw "exception";
+            } catch (x) {     // x = "exception" 在 catch 作用域里 
+                x = "catch";
+            }
+            result.push(x);    // x = "var" , 在Local 作用域里
+            return result;
+        }
+        test(); // ["var", "var"]
+
+
+```
+
+
 
 
 
