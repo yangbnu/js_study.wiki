@@ -1,4 +1,4 @@
-## * UNDERSTAND THE DIFFERENCE BETWEEN FUNCTION, METHOD, AND CONSTRUCTOR CALLS
+##   UNDERSTAND THE DIFFERENCE BETWEEN FUNCTION, METHOD, AND CONSTRUCTOR CALLS
 
 What really happens in a method call is that the call expression itself determines the binding of this, also known as the call’s receiver:
 
@@ -67,7 +67,7 @@ Unlike function calls and method calls, a constructor call passes a brand-new ob
 
 > 2.Constructors are called with new and receive a fresh object as their receiver.
 
-## * GET COMFORTABLE USING HIGHER-ORDER FUNCTIONS 
+##   GET COMFORTABLE USING HIGHER-ORDER FUNCTIONS 
 应该熟练掌握 数组相关的简便方法：
 
 1.   Array.prototype.map()
@@ -159,4 +159,96 @@ var nums = num1.concat(num2, num3);
 console.log(nums); 
 // results in [1, 2, 3, 4, 5, 6, 7, 8, 9]
 ```
+
+##   USE CALL TO CALL METHODS WITH A CUSTOM RECEIVER
+
+functions come with a built-in call method for providing a custom receiver. Invoking a function via its call method:
+
+> f.call(obj, arg1, arg2, arg3);
+
+behaves similarly to calling it directly:
+
+> f(arg1, arg2, arg3);
+
+
+## USE APPLY TO CALL FUNCTIONS WITH DIFFERENT NUMBERS OF ARGUMENTS
+
+• Use the apply method to call variadic functions with a computed array of arguments.
+
+• Use the first argument of apply to provide a receiver for variadic methods. (与 call 一样)
+
+apply 与 call 的主要区别是输入参数，别的都一样：
+
+> function.apply(thisArg, [argsArray])
+
+> function.call(thisArg, arg1, arg2, ...)
+
+## USE BIND TO EXTRACT METHODS WITH A FIXED RECEIVER
+
+The bind() method creates a new function that, when called, has its this keyword set to the provided value, with a given sequence of arguments preceding any provided when the new function is called.
+
+Use .bind() when you want that function to later be called with a certain context, useful in events. Use .call() or .apply() when you want to invoke the function immediately, and modify the context.
+
+Call/apply call the function immediately, whereas bind returns a function that, when later executed, will have the correct context set for calling the original function. This way you can maintain context in async callbacks and events.
+
+Bind is a bit different. It returns a new function. Call and Apply execute the current function immediately.
+
+call 例子：
+```javascript
+var person1 = {firstName: 'Jon', lastName: 'Kuperman'};
+var person2 = {firstName: 'Kelly', lastName: 'King'};
+
+function say(greeting) {
+    console.log(greeting + ' ' + this.firstName + ' ' + this.lastName);
+}
+
+say.call(person1, 'Hello'); // Hello Jon Kuperman
+say.call(person2, 'Hello'); // Hello Kelly King
+```
+
+apply  例子：
+```javascript
+
+var person1 = {firstName: 'Jon', lastName: 'Kuperman'};
+var person2 = {firstName: 'Kelly', lastName: 'King'};
+
+function say(greeting) {
+    console.log(greeting + ' ' + this.firstName + ' ' + this.lastName);
+}
+
+say.apply(person1, ['Hello']); // Hello Jon Kuperman
+say.apply(person2, ['Hello']); // Hello Kelly King
+
+```
+bind 例子：
+```javascript
+var person1 = {firstName: 'Jon', lastName: 'Kuperman'};
+var person2 = {firstName: 'Kelly', lastName: 'King'};
+
+function say() {
+    console.log('Hello ' + this.firstName + ' ' + this.lastName);
+}
+
+var sayHelloJon = say.bind(person1);
+var sayHelloKelly = say.bind(person2);
+
+sayHelloJon(); // Hello Jon Kuperman
+sayHelloKelly(); // Hello Kelly King
+```
+
+A simple, naive implementation of bind would be like:
+```javascript
+Function.prototype.bind = function(ctx) {
+    var fn = this;
+    return function() {
+        fn.apply(ctx, arguments);
+    };
+};
+``` 
+
+
+
+
+
+
 
