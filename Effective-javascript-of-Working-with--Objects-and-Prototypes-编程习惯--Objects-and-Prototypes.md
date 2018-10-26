@@ -83,5 +83,44 @@ You might expect that storing methods on instance objects could optimize the spe
 The properties of an object are automatically exposed, whereas the variables in a closure are automatically hidden.
 
 
-## CALL SUPERCLASS CONSTRUCTORS FROM SUBCLASS CONSTRUCTORS
+## Classical inheritance with Object.create()
+
+Use Object.create to construct the subclass prototype object to avoid calling the superclass constructor.
+This is a common phenomenon with subclasses: The superclass constructor should only be invoked from the subclass constructor, not when creating the subclass prototype.（父类的构造函数仅仅当 子类构造函数被调用到的时候调用，在构造子类的prototype的时候调用是不合适的：因为有的时候父类会有一些特殊的初始写在父类的构造函数里，如果生成子类的prototype时就调用了，有可能产生问题）
+
+```javascript
+// Shape - superclass
+function Shape() {
+  this.x = 0;
+  this.y = 0;
+}
+
+// superclass method
+Shape.prototype.move = function(x, y) {
+  this.x += x;
+  this.y += y;
+  console.info('Shape moved.');
+};
+
+// Rectangle - subclass
+function Rectangle() {
+  Shape.call(this); // call super constructor.
+}
+
+// subclass extends superclass
+Rectangle.prototype = Object.create(Shape.prototype); //为了避免调用Shape的构造函数，这里并没有调用 shape的构造函数
+Rectangle.prototype.constructor = Rectangle; //在上一步 Rectangle.prototype.constructor 被覆盖
+
+var rect = new Rectangle();
+
+console.log('Is rect an instance of Rectangle?',
+  rect instanceof Rectangle); // true
+console.log('Is rect an instance of Shape?',
+  rect instanceof Shape); // true
+rect.move(1, 1); // Outputs, 'Shape moved.'
+
+```
+
+
+
 
