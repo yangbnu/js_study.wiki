@@ -32,6 +32,8 @@ define('component', ['jquery', 'knockout'], function ($, ko) {
 
 ref：
 
+https://github.com/knockout/knockout/issues/1533
+
 https://github.com/knockout/knockout/issues/1475
 
 
