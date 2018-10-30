@@ -142,28 +142,77 @@ the Deferred is rejected in others : reject data
 
 **Returns: Promise**
 
-**doneFilter**
+**doneFilter:**
 
 Type: Function()
 
 A function that is called when the Deferred is resolved.
 
-**failFilter**
+**failFilte:r**
 
 Type: Function()
 
 An optional function that is called when the Deferred is rejected.
 
-**progressFilter**
+**progressFilter:**
 
 Type: Function()
 
 An optional function that is called when progress notifications are sent to the Deferred.
 
+ 
 
 * Description: 
 
 Add handlers to be called when the Deferred object is resolved, rejected, or still in progress.
+
+the deferred.then() method returns a new promise that can filter the status and values of a deferred through a function, replacing the now-deprecated deferred.pipe() method. The doneFilter and failFilter functions filter the original deferred's resolved / rejected status and values. The progressFilter function filters any calls to the original deferred's notify or notifyWith methods. These filter functions can return a new value to be passed along to the promise's .done() or .fail() callbacks, or they can return another observable object (Deferred, Promise, etc) which will pass its resolved / rejected status and values to the promise's callbacks. If the filter function used is null, or not specified, the promise will be resolved or rejected with the same values as the original.
+
+Callbacks are executed in the order they were added. Since  deferred.then returns a Promise, other methods of the Promise object can be chained to this one, including additional  .then() methods.
+
+if not clear the diff of Deferred and promise, please read the deferred.promise()
+
+todo
+
+
+
+## deferred.promise()
+
+* 语法：
+
+**deferred.promise( [target ] )**
+
+**Returns: Promise **
+
+
+* Description: 
+
+Return a Deferred's Promise object.
+
+The deferred.promise() method allows an asynchronous function to prevent other code from interfering with the progress or status of its internal request. The Promise exposes only the Deferred methods needed to attach additional handlers or determine the state (then, done, fail, always, pipe, progress, state and promise), but not ones that change the state (resolve, reject, notify, resolveWith, rejectWith, and notifyWith).
+
+deferred.promise() 主要是防止其他函数改变内部状态。Promise 只暴露了那些不改变状态的方法。  
+
+**the diff of Deferred and promise:**
+
+A deferred object is an object than can create a promise and change its state to resolved or rejected. Deferreds are typically used if you write your own function and want to provide a promise to the calling code. You are the producer of the value.(deferred是生产者)
+
+A promise is, as the name says, a promise about a future value. You can attach callbacks to it to get that value. The promise was "given" to you and you are the receiver of the future value.
+You cannot modify the state of the promise. Only the code that created the promise can change its state.
+(promise是未来的值的接收者，无法改变内部状态)
+
+If target is provided ( deferred.promise( [target ] )), deferred.promise() will attach the methods onto it and then return this object rather than create a new one. This can be useful to attach the Promise behavior to an object that already exists.
+
+下面这段说明了promise的使用场景：
+If you are creating a Deferred, keep a reference to the Deferred so that it can be resolved or rejected at some point. Return only the Promise object via deferred.promise() so other code can register callbacks or inspect the current state.
+
+
+
+
+
+
+
+
 
 
 ## deferred.reject()
