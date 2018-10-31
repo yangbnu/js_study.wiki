@@ -148,7 +148,7 @@ Type: Function()
 
 A function that is called when the Deferred is resolved.
 
-**failFilte:r**
+**failFilte:**
 
 Type: Function()
 
@@ -172,8 +172,63 @@ Callbacks are executed in the order they were added. Since  deferred.then return
 
 if not clear the diff of Deferred and promise, please read the deferred.promise()
 
-todo
+* There is also difference in way that return results are processed (its called chaining, done doesn't chain while then produces call chains)
+例子 ：
+```javascript
+            // Create a Deferred
+            function pause(milliseconds) { <---  同步阻塞
+                 	var dt = new Date(); 
+                 	while ((new Date()) - dt <= milliseconds) { /* Do nothing */ }
+                 }
+            var defer = $.Deferred();
+            defer.done(function(value){  <---  start
+                pause(2000);
+                console.log("1.done " + value +"  " + new Date());
+                return "A";
+            },function(value){            <---  start
+                pause(2000);
+                console.log("1.1.done " + value +"  " + new Date());
+                return "A.1";
+            }).done(function(value){      <---  start
+                pause(2000);
+                console.log("2.done " + value +"  "+ new Date());
+                return "B";
+            })
 
+            defer.then(function(value){   <---  start
+                pause(2000);
+                console.log("1.then " + value +" "+ new Date());
+                return "D";
+            }).then(function(value){      <--- D
+                pause(2000);
+                console.log("2.then " + value +" "+ new Date());
+                return "E";
+            }).then(function(value){      <--- E
+                pause(2000);
+                console.log("3.then " + value +" "+ new Date());
+                return "F";
+            });
+
+            defer.resolve("start");
+           
+输出：
+1.done start  Wed Oct 31 2018 15:53:53 GMT+0800 (中国标准时间)
+1.1.done start  Wed Oct 31 2018 15:53:55 GMT+0800 (中国标准时间)
+2.done start  Wed Oct 31 2018 15:53:57 GMT+0800 (中国标准时间)
+1.then start Wed Oct 31 2018 15:53:59 GMT+0800 (中国标准时间)
+2.then D Wed Oct 31 2018 15:54:01 GMT+0800 (中国标准时间)
+3.then E Wed Oct 31 2018 15:54:03 GMT+0800 (中国标准时间)
+
+``` 
+
+* if a standard promise callback returns another promise, this will delay the resolution of all later promises.
+if you return a Promise (instead of atomic type value) , the outer promise will wait until inner promise resolves:
+例子：
+```javascript
+
+
+
+``` 
 
 
 ## deferred.promise()
@@ -191,6 +246,8 @@ Return a Deferred's Promise object.
 
 The deferred.promise() method allows an asynchronous function to prevent other code from interfering with the progress or status of its internal request. The Promise exposes only the Deferred methods needed to attach additional handlers or determine the state (then, done, fail, always, pipe, progress, state and promise), but not ones that change the state (resolve, reject, notify, resolveWith, rejectWith, and notifyWith).
 
+deferred和Promise并不是处于竞争的关系，而是Deferred内涵了Promise。
+
 deferred.promise() 主要是防止其他函数改变内部状态。Promise 只暴露了那些不改变状态的方法。  
 
 **the diff of Deferred and promise:**
@@ -207,9 +264,99 @@ If target is provided ( deferred.promise( [target ] )), deferred.promise() will 
 If you are creating a Deferred, keep a reference to the Deferred so that it can be resolved or rejected at some point. Return only the Promise object via deferred.promise() so other code can register callbacks or inspect the current state.
 
 
+例子：(promise 不改变状态)
+```javascript
+       function asyncEvent() {
+          var dfd = jQuery.Deferred();
 
+          // Resolve after a random interval
+          setTimeout(function() {
+            dfd.resolve( "hurray" );
+          }, Math.floor( 400 + Math.random() * 2000 ) );
 
+          // Reject after a random interval
+          setTimeout(function() {
+            dfd.reject( "sorry" );
+          }, Math.floor( 400 + Math.random() * 2000 ) );
 
+          // Show a "working..." message every half-second
+          setTimeout(function working() {
+            if ( dfd.state() === "pending" ) {
+              dfd.notify( "working... " );
+              setTimeout( working, 500 );    <---- 递归  启动多个线程
+            }
+          }, 1 );
+
+          // Return the Promise so caller can't change the Deferred
+          return dfd.promise();              <----  返回 promise 对象 
+        }
+
+        // Attach a done, fail, and progress handler for the asyncEvent
+        $.when( asyncEvent() ).then(   <-----使用 promise对象，保证其状态不会被外部改变
+          function( status ) {
+            console.log( status + ", things are going well" );
+          },
+          function( status ) {
+            console.log( status + ", you fail this time" );
+          },
+          function( status ) {                      <---  progress Filter
+            console.log( "in progress ? "+status );
+          }
+        );
+
+output:
+
+in progress ? working... 
+in progress ? working... 
+sorry, you fail this time
+
+```
+
+例子： 把普通对象变为 promise 对象：
+```javascript
+      self.test19_05 = function(){
+            // Existing object
+            var obj = {
+                hello: function( name ) {
+                  console.log( "Hello " + name );
+                }
+              };
+              // Create a Deferred
+              defer = $.Deferred();
+
+            // Set object as a promise
+             defer.promise( obj );
+             console.log(obj);              <---  {hello: ƒ, state: ƒ, always: ƒ, then: ƒ, promise: ƒ, …}
+             console.log(obj.state());      <---  pending
+             // Use the object as a Promise
+            var mydone =  obj.done(function( name ) { 
+              obj.hello( name );
+            });
+            console.log(mydone);             <---  {hello: ƒ, state: ƒ, always: ƒ, then: ƒ, promise: ƒ, …}  
+            console.log(mydone.promise());   <---  {state: ƒ, always: ƒ, then: ƒ, promise: ƒ, pipe: ƒ, …}
+            var mythen = mydone.then(function(){ <---  create a new promise obj
+                 console.log( "in then " );
+            });
+            console.log(mythen);             <---  {state: ƒ, always: ƒ, then: ƒ, promise: ƒ, pipe: ƒ, …}
+            mydone.hello( "B" );             
+            
+              // Resolve the deferred
+           defer.resolve( "A" );
+           console.log(obj.state());         <---  resolved
+      }
+
+output(输出):
+{hello: ƒ, state: ƒ, always: ƒ, then: ƒ, promise: ƒ, …}
+pending
+{hello: ƒ, state: ƒ, always: ƒ, then: ƒ, promise: ƒ, …}
+{state: ƒ, always: ƒ, then: ƒ, promise: ƒ, pipe: ƒ, …}
+{state: ƒ, always: ƒ, then: ƒ, promise: ƒ, pipe: ƒ, …}
+Hello B
+Hello A
+in then 
+resolved
+
+```
 
 
 
