@@ -227,7 +227,7 @@ if you return a Promise (instead of atomic type value) , the outer promise will 
 ```javascript
 
 
-
+https://makandracards.com/makandra/39543-jquery-promises-done-and-then-are-not-the-same
 ``` 
 
 
