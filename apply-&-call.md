@@ -1,3 +1,8 @@
+
+we pass two parameters to apply: (1) the object to be used as the function context, and (2) an array of values to be used as the invocation arguments. 
+The call method is used in a similar manner, except that the arguments are passed directly in the argument list rather than as an array.
+
+
 ## 1. Function.prototype.apply
 
 ### Syntax
