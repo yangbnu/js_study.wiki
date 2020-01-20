@@ -1,5 +1,12 @@
+.apply
 
-we pass two parameters to apply: (1) the object to be used as the function context, and (2) an array of values to be used as the invocation arguments. 
+we pass two parameters to apply: 
+* (1) the object to be used as the function context, and 
+* (2) an array of values to be used as the invocation arguments. 
+
+***
+.call
+
 The call method is used in a similar manner, except that the arguments are passed directly in the argument list rather than as an array.
 
 
@@ -7,6 +14,10 @@ The call method is used in a similar manner, except that the arguments are passe
 
 ### Syntax
 > function.apply(thisArg, [argsArray])
+
+**thisArg**: The object that will serve as the function **context**
+
+**[argsArray]**: the argument to apply is an array of items that will be used as function **arguments** 
 
 ### Examples
 
