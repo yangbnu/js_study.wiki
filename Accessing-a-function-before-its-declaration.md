@@ -22,14 +22,24 @@ We can access the function fun even before we’ve defined it. We can do this be
 
 ## 2
    
+```javascript
 
-  var test03 = function(){
-        var fun = 3; 
+   var test03 = function(){
+
+        console.log(typeof fun); // function
+        
+        var fun = 3;
+
+        console.log(typeof fun); // number
+
         function fun(){
-        } 
-        console.log(typeof fun); // number 
+        }
+
+        console.log(typeof fun); // number
+
    }
    test03();
 
-
+In this case, because the identifier fun has been encountered in the second step when function declarations are registered, the value undefined isn’t assigned to the variable fun. This is why the first assertion, testing whether fun is a function, passes. After that, we have an assignment statement, var fun = 3, which assigns the number 3 to the identifier fun. By doing this, we lose the reference to the function, and from then on, the identifier fun refers to a number.
+```
 
